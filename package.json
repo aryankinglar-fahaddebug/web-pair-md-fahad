@@ -1,0 +1,38 @@
+{
+  "name": "fahad-x-md",
+  "version": "3.0.0",
+  "description": "𝐅𝐀𝐇𝐀𝐃 𝐗 𝐌𝐃 - VIP Heavy WhatsApp Bot & Vercel Pairing Portal",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "pair": "node pair-server.js"
+  },
+  "keywords": [
+    "whatsapp-bot",
+    "fahad-x-md"
+  ],
+  "author": "𝐅𝐀𝐇𝐀𝐃 𝐗 𝐌𝐃",
+  "license": "ISC",
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@itsliaaa/baileys": "latest",
+    "@vercel/functions": "latest",
+    "axios": "^1.8.4",
+    "chalk": "^4.1.2",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.2",
+    "fs-extra": "^11.3.5",
+    "gtts": "^0.2.1",
+    "jimp": "^1.6.0",
+    "node-fetch": "^2.7.0",
+    "node-webpmux": "^3.2.1",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "sharp": "^0.34.5",
+    "ws": "^8.20.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

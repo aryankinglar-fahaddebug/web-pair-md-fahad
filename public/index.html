@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>𝐅𝐀𝐇𝐀𝐃 𝐗 𝐌𝐃 • VIP Pairing Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050103;
+      --surface: rgba(16, 4, 9, 0.78);
+      --crimson: #e11d48;
+      --crimson-bright: #ff1e56;
+      --crimson-soft: #fda4af;
+      --emerald: #10b981;
+      --gold: #fbbf24;
+      --text: #fff1f2;
+      --muted: #cbd5e1;
+      --border: rgba(255, 30, 86, 0.32);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #070104; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #ff1e56, #881337);
+      border-radius: 99px;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Outfit', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #2a0411 0%, #0a0205 55%, #040102 100%);
+      color: var(--text);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-layer {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .liquid-orb {
+      position: absolute; border-radius: 50%; filter: blur(95px); opacity: 0.38;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+    .orb-a { width: 460px; height: 460px; background: #ff1e56; top: -140px; left: -120px; }
+    .orb-b { width: 420px; height: 420px; background: #9f1239; bottom: -140px; right: -100px; animation-delay: 3s; }
+
+    .anime-scene {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0.36;
+    }
+    .anime-scene svg {
+      width: 100%; max-width: 1040px; height: auto; max-height: 92vh;
+      filter: drop-shadow(0 0 32px rgba(255, 30, 86, 0.38));
+    }
+    .eye-blink { animation: blink 4s ease-in-out infinite; transform-origin: center; }
+    .clasp-glow { animation: pulseAura 2.4s ease-in-out infinite; }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(8, 2, 5, 0.72);
+      border-bottom: 1px solid rgba(255, 30, 86, 0.2);
+      padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand {
+      font-family: 'Cinzel', serif;
+      font-weight: 900; font-size: 18px; letter-spacing: 1px;
+      background: linear-gradient(135deg, #fff, #ff4d79, #ff1e56);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; align-items: center; gap: 14px; }
+    .nav-link {
+      color: #fecdd3; text-decoration: none; font-size: 13px; font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: #fff; }
+    .nav-pill {
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(16, 185, 129, 0.14); color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4); text-decoration: none;
+    }
+
+    .container {
+      position: relative; z-index: 5;
+      max-width: 1020px; margin: 0 auto; padding: 36px 20px 60px;
+    }
+
+    .hero {
+      display: flex; flex-direction: column; align-items: center;
+      margin-bottom: 64px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 30, 86, 0.14);
+      border: 1px solid var(--border);
+      color: var(--crimson-soft); font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px;
+      margin-bottom: 14px;
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #10b981;
+      box-shadow: 0 0 10px #10b981; animation: pulse 1.4s infinite;
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(30px, 5vw, 44px); font-weight: 900; text-align: center;
+      background: linear-gradient(135deg, #ffffff 10%, #fda4af 55%, #ff1e56 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      text-align: center; max-width: 520px; color: var(--muted);
+      font-size: 14.5px; line-height: 1.6; margin-bottom: 28px;
+    }
+
+    .liquid-frame {
+      width: 100%; max-width: 500px;
+      padding: 2.5px; border-radius: 26px;
+      background: linear-gradient(125deg, #ff1e56, #ff6b8b, #4c0519, #ff1e56, #fb7185, #ff1e56);
+      background-size: 300% 300%;
+      animation: liquidFlow 4.5s linear infinite;
+      box-shadow: 0 0 40px rgba(255, 30, 86, 0.35), 0 28px 65px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+    .liquid-frame::after {
+      content: ""; position: absolute; inset: -5px; border-radius: 30px;
+      background: inherit; filter: blur(18px); opacity: 0.45; z-index: -1;
+      animation: liquidFlow 4.5s linear infinite;
+    }
+
+    .vip-card {
+      background: var(--surface);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: 23.5px;
+      padding: 28px 24px;
+      position: relative; overflow: hidden;
+    }
+
+    .edge-light {
+      position: absolute; top: 20%; width: 3.5px; height: 60%; border-radius: 99px;
+      background: linear-gradient(180deg, transparent, #ff1e56, #fda4af, #ff1e56, transparent);
+      box-shadow: 0 0 12px #ff1e56;
+      animation: edgePulse 2.4s ease-in-out infinite;
+    }
+    .edge-left { left: 8px; }
+    .edge-right { right: 8px; animation-delay: 1.2s; }
+
+    .bridge {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(255, 30, 86, 0.08);
+      border: 1px solid rgba(255, 30, 86, 0.25);
+      border-radius: 16px; padding: 12px 14px; margin-bottom: 20px;
+    }
+    .node { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 78px; }
+    .node-ico {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      background: rgba(255, 30, 86, 0.16); border: 1px solid rgba(255, 30, 86, 0.5);
+      box-shadow: 0 0 14px rgba(255, 30, 86, 0.3);
+    }
+    .node-wa .node-ico {
+      background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
+    }
+    .node span { font-size: 11px; font-weight: 700; color: #ffe4e6; }
+    .track {
+      flex: 1; height: 6px; border-radius: 99px; position: relative; overflow: hidden;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 30, 86, 0.3);
+    }
+    .beam {
+      position: absolute; top: 0; left: -45%; width: 45%; height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, transparent, #25D366, #ff1e56, #fbbf24);
+      box-shadow: 0 0 14px #ff1e56; animation: beamMove 1.4s linear infinite;
+    }
+    .track.connected .beam {
+      width: 100%; left: 0; animation: none;
+      background: linear-gradient(90deg, #10b981, #fbbf24, #10b981);
+      box-shadow: 0 0 18px #10b981;
+    }
+
+    label {
+      display: block; font-size: 11.5px; font-weight: 700;
+      color: var(--crimson-soft); text-transform: uppercase; letter-spacing: 0.9px; margin-bottom: 8px;
+    }
+    .input-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    select, input {
+      background: rgba(8, 2, 5, 0.92);
+      border: 1px solid rgba(255, 30, 86, 0.32);
+      border-radius: 13px; color: #fff;
+      padding: 13px 12px; font-size: 14.5px; font-family: inherit; outline: none; transition: 0.25s;
+    }
+    select { width: 142px; cursor: pointer; font-weight: 600; }
+    input { flex: 1; min-width: 0; font-weight: 600; }
+    select:focus, input:focus {
+      border-color: var(--crimson-bright);
+      box-shadow: 0 0 0 3px rgba(255, 30, 86, 0.22);
+    }
+    #customCCWrap { display: none; margin-bottom: 12px; }
+
+    .btn-primary {
+      width: 100%; padding: 15px; border: none; border-radius: 14px;
+      font-size: 15px; font-weight: 800; letter-spacing: 0.7px; cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #ff1e56, #be123c, #e11d48);
+      box-shadow: 0 10px 28px rgba(255, 30, 86, 0.45), inset 0 1px 1px rgba(255,255,255,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255, 30, 86, 0.62); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .status-msg { margin-top: 12px; font-size: 13px; text-align: center; min-height: 18px; color: var(--muted); }
+    .error { color: #fb7185; font-weight: 600; }
+    .success { color: #34d399; font-weight: 600; }
+
+    .result-box {
+      display: none; margin-top: 18px; padding: 18px;
+      background: linear-gradient(145deg, rgba(255, 30, 86, 0.14), rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(255, 30, 86, 0.5);
+      border-radius: 16px; text-align: center; animation: fadeIn 0.3s ease;
+    }
+    .code-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 30px; font-weight: 800; letter-spacing: 4px;
+      color: #fde68a; margin: 10px 0 14px; user-select: all;
+      text-shadow: 0 0 18px rgba(255, 30, 86, 0.65);
+    }
+    .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn-sec {
+      background: rgba(255, 255, 255, 0.08); color: #fff;
+      border: 1px solid rgba(255, 30, 86, 0.45);
+      padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-sec:hover { background: var(--emerald); color: #04150e; border-color: var(--emerald); }
+
+    .channel-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 16px; text-decoration: none; padding: 12px; border-radius: 14px;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #34d399; font-weight: 700; font-size: 13.5px;
+      background: rgba(16, 185, 129, 0.1); transition: 0.2s;
+    }
+    .channel-btn:hover { background: rgba(16, 185, 129, 0.22); }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 24px; text-align: center; margin-bottom: 24px;
+      color: #ffe4e6;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px; margin-bottom: 56px;
+    }
+    .feat-card {
+      background: rgba(16, 4, 9, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 30, 86, 0.25);
+      border-radius: 18px; padding: 20px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .feat-card:hover { transform: translateY(-4px); border-color: #ff1e56; }
+    .feat-ico { font-size: 24px; margin-bottom: 10px; }
+    .feat-card h3 { font-size: 15.5px; color: #fff; margin-bottom: 6px; }
+    .feat-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    .guide-box {
+      background: rgba(16, 4, 9, 0.75);
+      border: 1px solid rgba(255, 30, 86, 0.28);
+      border-radius: 20px; padding: 24px;
+      max-width: 720px; margin: 0 auto 40px;
+      line-height: 1.8; font-size: 13.8px; color: #e2e8f0;
+    }
+    .footer {
+      text-align: center; font-size: 12px; color: #94a3b8;
+      border-top: 1px solid rgba(255, 30, 86, 0.16); padding-top: 22px;
+    }
+
+    @keyframes liquidFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes drift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(35px, -25px) scale(1.1); } }
+    @keyframes edgePulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    @keyframes beamMove { 0% { left: -45%; } 100% { left: 105%; } }
+    @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.14); } }
+    @keyframes pulseAura { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.9; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="ambient-layer">
+    <div class="liquid-orb orb-a"></div>
+    <div class="liquid-orb orb-b"></div>
+  </div>
+
+  <div class="anime-scene">
+    <svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="aura" cx="50%" cy="55%" r="50%">
+          <stop offset="0%" stop-color="#ff1e56" stop-opacity="0.75"/>
+          <stop offset="100%" stop-color="#ff1e56" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="gHair" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2a0a18"/>
+          <stop offset="100%" stop-color="#580e28"/>
+        </linearGradient>
+        <linearGradient id="bHair" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#14070d"/>
+          <stop offset="100%" stop-color="#3b0716"/>
+        </linearGradient>
+        <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffe0d8"/>
+          <stop offset="100%" stop-color="#f7b7b0"/>
+        </linearGradient>
+        <linearGradient id="outfit" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3a0614"/>
+          <stop offset="100%" stop-color="#120207"/>
+        </linearGradient>
+      </defs>
+
+      <circle class="clasp-glow" cx="450" cy="442" r="145" fill="url(#aura)"/>
+
+      <g>
+        <path d="M90 620 C105 450, 175 405, 255 405 C325 405, 365 445, 385 520 L385 620 Z" fill="url(#outfit)" stroke="#ff1e56" stroke-width="2.2"/>
+        <rect x="232" y="345" width="44" height="65" rx="14" fill="url(#skinTone)"/>
+        <path d="M196 245 C196 185, 316 185, 316 245 C316 315, 285 362, 256 365 C227 362, 196 315, 196 245 Z" fill="url(#skinTone)"/>
+        <path d="M184 252 C175 182, 222 132, 278 142 C328 150, 345 205, 326 258 C314 218, 294 205, 268 228 C252 204, 232 214, 214 236 C204 215, 194 226, 184 252 Z" fill="url(#bHair)" stroke="#ff1e56" stroke-width="1.8"/>
+        <g class="eye-blink">
+          <ellipse cx="235" cy="274" rx="11" ry="7" fill="#fff"/>
+          <circle cx="237" cy="274" r="5.2" fill="#ff1e56"/>
+          <circle cx="239" cy="272" r="2" fill="#fff"/>
+          <ellipse cx="282" cy="274" rx="11" ry="7" fill="#fff"/>
+          <circle cx="280" cy="274" r="5.2" fill="#ff1e56"/>
+          <circle cx="282" cy="272" r="2" fill="#fff"/>
+        </g>
+        <path d="M248 324 Q260 333 274 322" fill="none" stroke="#9d3b4d" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M320 445 L442 435 L448 465 L328 492 Z" fill="url(#outfit)" stroke="#ff1e56" stroke-width="2"/>
+      </g>
+
+      <g>
+        <path d="M555 215 C515 290, 515 445, 535 585 L765 585 C790 430, 770 265, 725 205 Z" fill="url(#gHair)"/>
+        <path d="M525 510 C540 435, 585 405, 645 405 C715 405, 775 450, 795 620 L515 620 Z" fill="url(#outfit)" stroke="#fda4af" stroke-width="2.2"/>
+        <rect x="625" y="348" width="38" height="60" rx="14" fill="url(#skinTone)"/>
+        <path d="M582 242 C582 182, 706 182, 706 242 C706 312, 675 358, 644 362 C613 358, 582 312, 582 242 Z" fill="url(#skinTone)"/>
+        <path d="M572 260 C570 170, 622 132, 668 140 C718 148, 738 208, 720 282 C708 228, 690 212, 666 232 C652 204, 636 206, 620 232 C606 212, 592 224, 572 260 Z" fill="url(#gHair)" stroke="#fda4af" stroke-width="1.8"/>
+        <ellipse cx="604" cy="298" rx="12" ry="5" fill="#fb7185" opacity="0.45"/>
+        <ellipse cx="684" cy="298" rx="12" ry="5" fill="#fb7185" opacity="0.45"/>
+        <g class="eye-blink">
+          <ellipse cx="614" cy="268" rx="16" ry="18" fill="#ffffff"/>
+          <ellipse cx="614" cy="269" rx="12" ry="14" fill="#ff1e56"/>
+          <ellipse cx="614" cy="271" rx="7" ry="8" fill="#4c0519"/>
+          <circle cx="609" cy="261" r="4.5" fill="#ffffff"/>
+          <circle cx="619" cy="275" r="2.2" fill="#ffe4e6"/>
+          <ellipse cx="672" cy="268" rx="16" ry="18" fill="#ffffff"/>
+          <ellipse cx="672" cy="269" rx="12" ry="14" fill="#ff1e56"/>
+          <ellipse cx="672" cy="271" rx="7" ry="8" fill="#4c0519"/>
+          <circle cx="667" cy="261" r="4.5" fill="#ffffff"/>
+          <circle cx="677" cy="275" r="2.2" fill="#ffe4e6"/>
+        </g>
+        <path d="M635 320 Q644 330 654 320" fill="none" stroke="#a63a50" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M565 445 L455 436 L450 464 L558 488 Z" fill="url(#outfit)" stroke="#fda4af" stroke-width="2"/>
+      </g>
+
+      <rect x="424" y="426" width="52" height="36" rx="14" fill="url(#skinTone)" stroke="#ff1e56" stroke-width="2.5"/>
+    </svg>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-brand">👑 𝐅𝐀𝐇𝐀𝐃 𝐗 𝐌𝐃</div>
+    <div class="nav-links">
+      <a class="nav-link" href="#features">Features</a>
+      <a class="nav-link" href="#guide">Guide</a>
+      <a class="nav-pill" href="https://whatsapp.com/channel/0029VbDDJ76CnA82kpk2d40X" target="_blank">Official Channel</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero" id="pair">
+      <div class="hero-tag"><span class="dot"></span> VIP PAIRING GATEWAY • ACTIVE</div>
+      <h1 class="hero-title">𝐅𝐀𝐇𝐀𝐃 𝐗 𝐌𝐃</h1>
+      <p class="hero-sub">Apna Country Code aur WhatsApp Number darj karein — foran apna 8-digit pairing code hasil karein aur bot ko link karein.</p>
+
+      <div class="liquid-frame">
+        <div class="vip-card">
+          <div class="edge-light edge-left"></div>
+          <div class="edge-light edge-right"></div>
+
+          <div class="bridge">
+            <div class="node node-wa">
+              <div class="node-ico">📱</div>
+              <span>User WA</span>
+            </div>
+            <div class="track" id="pipeTrack">
+              <div class="beam"></div>
+            </div>
+            <div class="node">
+              <div class="node-ico">👑</div>
+              <span>𝐅𝐀𝐇𝐀𝐃 𝐗 𝐌𝐃</span>
+            </div>
+          </div>
+
+          <label>Country Code & WhatsApp Number</label>
+          <div class="input-row">
+            <select id="countryCode" onchange="toggleCustomCC()">
+              <option value="92" selected>🇵🇰 +92 (PK)</option>
+              <option value="91">🇮🇳 +91 (IN)</option>
+              <option value="971">🇦🇪 +971 (UAE)</option>
+              <option value="966">🇸🇦 +966 (KSA)</option>
+              <option value="44">🇬🇧 +44 (UK)</option>
+              <option value="1">🇺🇸 +1 (US)</option>
+              <option value="880">🇧🇩 +880 (BD)</option>
+              <option value="custom">🌐 Other</option>
+            </select>
+            <input type="tel" id="phoneNumber" placeholder="300 1234567" autocomplete="off" />
+          </div>
+
+          <div id="customCCWrap">
+            <input type="tel" id="customCC" placeholder="Enter Country Code (e.g. 62, 60, 234)" style="width:100%;" />
+          </div>
+
+          <button class="btn-primary" id="generateBtn" onclick="generatePairCode()">
+            ⚡ Generate 8-Digit Code
+          </button>
+
+          <div class="status-msg" id="statusMsg"></div>
+
+          <div class="result-box" id="resultBox">
+            <div style="font-size:11.5px; color:#34d399; font-weight:800; letter-spacing:1px;">
+              ✅ PAIRING CODE GENERATED
+            </div>
+            <div class="code-display" id="pairCode">FAHA-DXMD</div>
+            <div class="btn-row">
+              <button class="btn-sec" id="copyBtn" onclick="copyCode()">📋 Copy Code</button>
+              <button class="btn-sec" id="credsBtn" style="display:none;" onclick="downloadCreds()">⬇️ Download creds.json</button>
+            </div>
+            <div id="linkState" style="margin-top:10px; font-size:12px; color:#fecdd3;">
+                          ⏳ Ye code WhatsApp <b>Linked Devices</b> mein dalen — connect hote hi <b>creds.json</b> & Welcome Message aap ke <b>"Me"</b> chat mein aa jayega!
+            </div>
+          </div>
+
+          <a class="channel-btn" href="https://whatsapp.com/channel/0029VbDDJ76CnA82kpk2d40X" target="_blank">
+            📢 Join 𝐅𝐀𝐇𝐀𝐃 𝐗 𝐌𝐃 Official Channel
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">⚡ VIP Bot Capabilities</h2>
+      <div class="grid">
+        <div class="feat-card">
+          <div class="feat-ico">🎭</div>
+          <h3>.hijack Personalization</h3>
+          <p>Ek command mein bot par aap ka apna WhatsApp Name, DP aur Number show hoga — baki system safe rahega.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">⛓️</div>
+          <h3>.jail & Group Control</h3>
+          <p>Jailed users ke har message ko foran auto-delete karein, plus .mute, .tagall, .antilink aur .warn commands.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">👁️</div>
+          <h3>.vv / .vv2 & Status Saver</h3>
+          <p>View-Once media recover karein aur kisi bhi Status par emoji reply kar ke seedha inbox mein save karein.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">🕵️</div>
+          <h3>.hackdp & Never-Expire</h3>
+          <p>HD DP downloader, .antidelete on/off, .qr, .fancy, .toimg aur 45+ offline commands jo kabhi expire nahi hote.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide">
+      <h2 class="section-title">📖 How to Link WhatsApp</h2>
+      <div class="guide-box">
+        <strong>1.</strong> Upar apna <b>Country Code</b> aur <b>WhatsApp Number</b> (bina 0 aur + ke) likh kar <b>Generate 8-Digit Code</b> par click karein.<br>
+        <strong>2.</strong> Apne WhatsApp mein jayen → <b>Settings / Three Dots</b> → <b>Linked Devices</b> → <b>Link a Device</b>.<br>
+        <strong>3.</strong> Neeche <b>Link with phone number instead</b> par tap karein aur website par mila hua <b>8-digit code</b> darj karein.<br>
+        <strong>4.</strong> Connect hote hi aap ke <b>"Me"</b> chat mein welcome message + <b>creds.json</b> aa jayegi!
+      </div>
+    </section>
+
+    <footer class="footer">
+      © 2026 𝐅𝐀𝐇𝐀𝐃 𝐗 𝐌𝐃 • VIP Multi-Device Platform
+    </footer>
+  </main>
+
+  <script>
+    let pollTimer = null;
+
+    function toggleCustomCC() {
+      const sel = document.getElementById("countryCode").value;
+      document.getElementById("customCCWrap").style.display = sel === "custom" ? "block" : "none";
+    }
+
+    async function generatePairCode() {
+      const sel = document.getElementById("countryCode").value;
+      const cc = sel === "custom"
+        ? document.getElementById("customCC").value.replace(/\D/g, "")
+        : sel.replace(/\D/g, "");
+      const num = document.getElementById("phoneNumber").value.replace(/\D/g, "").replace(/^0+/, "");
+      const fullNumber = cc + num;
+
+      const btn = document.getElementById("generateBtn");
+      const status = document.getElementById("statusMsg");
+      const resultBox = document.getElementById("resultBox");
+      const pairCodeEl = document.getElementById("pairCode");
+      const credsBtn = document.getElementById("credsBtn");
+      const linkState = document.getElementById("linkState");
+      const pipeTrack = document.getElementById("pipeTrack");
+
+      pipeTrack.classList.remove("connected");
+
+      if (!cc || fullNumber.length < 10 || fullNumber.length > 15) {
+        status.className = "status-msg error";
+        status.innerText = "❌ Sahi Country Code aur WhatsApp Number likhein (bina 0 aur + ke).";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = "⏳ Connecting to WhatsApp...";
+      status.className = "status-msg";
+      status.innerText = "8-digit pairing code generate ho raha hai...";
+      resultBox.style.display = "none";
+      credsBtn.style.display = "none";
+      if (pollTimer) clearInterval(pollTimer);
+
+      try {
+        const res = await fetch(`/api/pair?number=${encodeURIComponent(fullNumber)}`);
+        const data = await res.json();
+        if (!res.ok || !data.code) throw new Error(data.error || "Code generate nahi ho saka");
+
+        const cleanCode = String(data.code).replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+        pairCodeEl.innerText = cleanCode.length === 8
+          ? cleanCode.slice(0, 4) + "-" + cleanCode.slice(4)
+          : cleanCode;
+
+        resultBox.style.display = "block";
+        status.className = "status-msg success";
+        status.innerText = "✅ Code ready! Ab foran WhatsApp Linked Devices mein darj karein.";
+
+        pollTimer = setInterval(async () => {
+          try {
+            const st = await fetch(`/api/status?number=${encodeURIComponent(fullNumber)}`);
+            const stData = await st.json();
+            if (stData.connected) {
+              clearInterval(pollTimer);
+              pipeTrack.classList.add("connected");
+              linkState.innerHTML = "✅ <b style='color:#34d399'>Connected!</b> Welcome Message & creds.json aap ke WhatsApp DM mein bhej diya gaya hai.";
+              credsBtn.style.display = "inline-block";
+              credsBtn.dataset.num = fullNumber;
+            }
+          } catch {}
+        }, 3000);
+      } catch (err) {
+        status.className = "status-msg error";
+        status.innerText = "❌ Error: " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "⚡ Generate 8-Digit Code";
+      }
+    }
+
+    function copyCode() {
+      const raw = document.getElementById("pairCode").innerText.replace("-", "");
+      navigator.clipboard.writeText(raw);
+      const copyBtn = document.getElementById("copyBtn");
+      copyBtn.innerText = "✅ Copied!";
+      setTimeout(() => (copyBtn.innerText = "📋 Copy Code"), 2000);
+    }
+
+    function downloadCreds() {
+      const num = document.getElementById("credsBtn").dataset.num;
+      window.location.href = `/api/creds?number=${encodeURIComponent(num)}`;
+    }
+  </script>
+</body>
+</html>
+            
+             
